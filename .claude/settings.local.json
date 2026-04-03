@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npx --version)",
+      "Bash(npm show:*)",
+      "Bash(npx:*)",
+      "Bash(wmic logicaldisk:*)",
+      "Bash(npm config:*)",
+      "Bash(npm_config_cache=D:/npm-cache npm config set cache D:/npm-cache)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(pg_isready -h localhost -p 5432)",
+      "Bash(powershell.exe -Command \"Get-Service -Name postgresql* 2>&1 | Select-Object Name,Status\" 2>&1)",
+      "Bash(powershell.exe -Command \"\nGet-NetTCPConnection -LocalPort 3000,3001 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id \\\\$_.OwningProcess -Force -ErrorAction SilentlyContinue }\nWrite-Host 'Killed processes on 3000 and 3001'\n\")",
+      "Bash(powershell.exe -Command \"Get-NetTCPConnection -LocalPort 3000,3001 -ErrorAction SilentlyContinue | Select-Object LocalPort,State\")",
+      "Bash(powershell.exe -Command \"Get-NetTCPConnection -LocalPort 3000,3001 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalPort,State\")",
+      "Bash(powershell.exe -Command \"Get-NetTCPConnection -LocalPort 3000,3001 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalPort,OwningProcess\" 2>&1)",
+      "Bash(powershell.exe -Command \"Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id \\\\$_.OwningProcess -Force }\")",
+      "Bash(powershell.exe -Command \"Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }\")",
+      "Bash(powershell.exe -Command \"Remove-Item -Recurse -Force D:/chat-next-nest/frontend/.next -ErrorAction SilentlyContinue; Write-Host 'cache cleared'\")",
+      "Bash(powershell.exe -Command \"Get-NetTCPConnection -LocalPort 3001 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }\")",
+      "Bash(powershell.exe -Command \"\n\\\\$pids = \\(Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue\\).OwningProcess | Select-Object -Unique\nforeach \\(\\\\$p in \\\\$pids\\) { \n  Write-Host \\\\\"Killing PID \\\\$p\\\\\"\n  Stop-Process -Id \\\\$p -Force -ErrorAction SilentlyContinue \n}\nStart-Sleep -Seconds 2\n\\\\$check = Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue\nif \\(\\\\$check\\) { Write-Host 'Port 3001 still in use' } else { Write-Host 'Port 3001 free' }\n\")",
+      "Bash(powershell.exe -Command \"Get-NetTCPConnection -LocalPort 3001 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalPort,State\")",
+      "Bash(ls:*)"
+    ]
+  }
+}
